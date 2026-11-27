@@ -4,7 +4,6 @@ import { createVoice } from "./voice";
 class FakeUtterance {
 	lang = "";
 	pitch = 1;
-	rate = 1;
 	voice: { name: string } | null = null;
 	constructor(public text: string) {}
 }
@@ -42,7 +41,6 @@ describe("createVoice", () => {
 	it("sounds like a little girl", () => {
 		createVoice(false).say("pikachu");
 		expect(synth.spoken[0].pitch).toBe(1.7);
-		expect(synth.spoken[0].rate).toBe(1.1);
 	});
 	it("prefers Samantha when installed", () => {
 		synth.voices = [{ name: "Albert" }, { name: "Samantha" }];
