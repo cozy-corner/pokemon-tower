@@ -1,3 +1,6 @@
+// The clearest English voice on macOS; elsewhere the browser picks one for en-US.
+const VOICE_NAME = "Samantha";
+
 /** Reads text aloud; a new line cuts off the previous one so quick drops do not queue up. */
 export function createVoice(muted: boolean): {
 	say(text: string): void;
@@ -11,6 +14,9 @@ export function createVoice(muted: boolean): {
 			synth.cancel();
 			const utterance = new SpeechSynthesisUtterance(text);
 			utterance.lang = "en-US";
+			// Looked up per call: Chrome fills the voice list only after page load.
+			const preferred = synth.getVoices().find((v) => v.name === VOICE_NAME);
+			if (preferred) utterance.voice = preferred;
 			synth.speak(utterance);
 		},
 		setMuted: (m) => {

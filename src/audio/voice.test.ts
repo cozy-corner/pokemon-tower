@@ -3,12 +3,17 @@ import { createVoice } from "./voice";
 
 class FakeUtterance {
 	lang = "";
+	voice: { name: string } | null = null;
 	constructor(public text: string) {}
 }
 
 class FakeSynthesis {
 	spoken: FakeUtterance[] = [];
 	cancels = 0;
+	voices: { name: string }[] = [];
+	getVoices() {
+		return this.voices;
+	}
 	speak(u: FakeUtterance) {
 		this.spoken.push(u);
 	}
@@ -31,6 +36,16 @@ describe("createVoice", () => {
 		expect(synth.spoken.map((u) => [u.text, u.lang])).toEqual([
 			["pikachu", "en-US"],
 		]);
+	});
+	it("prefers Samantha when installed", () => {
+		synth.voices = [{ name: "Albert" }, { name: "Samantha" }];
+		createVoice(false).say("pikachu");
+		expect(synth.spoken[0].voice?.name).toBe("Samantha");
+	});
+	it("leaves the voice to the browser without Samantha", () => {
+		synth.voices = [{ name: "Albert" }];
+		createVoice(false).say("pikachu");
+		expect(synth.spoken[0].voice).toBeNull();
 	});
 	it("cuts off the previous name", () => {
 		const voice = createVoice(false);
