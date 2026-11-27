@@ -3,6 +3,7 @@ import { createVoice } from "./voice";
 
 class FakeUtterance {
 	lang = "";
+	pitch = 1;
 	voice: { name: string } | null = null;
 	constructor(public text: string) {}
 }
@@ -36,6 +37,10 @@ describe("createVoice", () => {
 		expect(synth.spoken.map((u) => [u.text, u.lang])).toEqual([
 			["pikachu", "en-US"],
 		]);
+	});
+	it("raises the pitch", () => {
+		createVoice(false).say("pikachu");
+		expect(synth.spoken[0].pitch).toBe(1.3);
 	});
 	it("prefers Samantha when installed", () => {
 		synth.voices = [{ name: "Albert" }, { name: "Samantha" }];
