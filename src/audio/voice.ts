@@ -14,8 +14,9 @@ export function createVoice(muted: boolean): {
 			synth.cancel();
 			const utterance = new SpeechSynthesisUtterance(text);
 			utterance.lang = "en-US";
-			// Higher than the BGM so names stand out over it.
-			utterance.pitch = 1.3;
+			// Pushed toward a little girl's voice: the player is five, and no child voice ships with the OS.
+			utterance.pitch = 1.7;
+			utterance.rate = 1.1;
 			// Looked up per call: Chrome fills the voice list only after page load.
 			const preferred = synth.getVoices().find((v) => v.name === VOICE_NAME);
 			if (preferred) utterance.voice = preferred;
