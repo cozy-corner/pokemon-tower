@@ -137,6 +137,7 @@ createControls(
 			const held = game.held;
 			if (held) voice.say(held.id.replaceAll("-", " "));
 		},
+		onToggleMute: () => toggleMute(),
 	},
 );
 let last: number | null = null;
@@ -160,10 +161,11 @@ const muteButton = el("mute");
 muteButton.setAttribute("aria-pressed", String(muted));
 // A clicked button keeps focus, and Space/Enter on it would then toggle mute instead of rotating/dropping.
 muteButton.addEventListener("pointerdown", (e) => e.preventDefault());
-muteButton.addEventListener("click", () => {
+const toggleMute = () => {
 	muted = !muted;
 	bgm.setMuted(muted);
 	voice.setMuted(muted);
 	muteButton.setAttribute("aria-pressed", String(muted));
 	saveMuted(muted);
-});
+};
+muteButton.addEventListener("click", toggleMute);

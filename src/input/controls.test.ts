@@ -39,6 +39,7 @@ function setup() {
 		onDrop: vi.fn(),
 		onScroll: vi.fn(),
 		onReplayName: vi.fn(),
+		onToggleMute: vi.fn(),
 	};
 	createControls(
 		canvas as unknown as HTMLCanvasElement,
@@ -184,6 +185,15 @@ describe("controls", () => {
 			win.dispatch("keydown", e);
 			win.dispatch("keydown", key("KeyV", { repeat: true }));
 			expect(handlers.onReplayName).toHaveBeenCalledTimes(1);
+			expect(e.preventDefault).toHaveBeenCalled();
+		});
+
+		it("toggles mute once on KeyM", () => {
+			const { win, handlers } = setup();
+			const e = key("KeyM");
+			win.dispatch("keydown", e);
+			win.dispatch("keydown", key("KeyM", { repeat: true }));
+			expect(handlers.onToggleMute).toHaveBeenCalledTimes(1);
 			expect(e.preventDefault).toHaveBeenCalled();
 		});
 

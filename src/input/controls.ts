@@ -14,6 +14,7 @@ export function createControls(
 		onDrop(): void;
 		onScroll(dy: number): void;
 		onReplayName(): void;
+		onToggleMute(): void;
 	},
 	keyTarget: Pick<Window, "addEventListener"> = window,
 ): void {
@@ -87,6 +88,9 @@ export function createControls(
 				break;
 			case "KeyV":
 				if (!e.repeat) handlers.onReplayName();
+				break;
+			case "KeyM":
+				if (!e.repeat) handlers.onToggleMute();
 				break;
 			default:
 				return;
