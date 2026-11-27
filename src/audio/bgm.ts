@@ -22,7 +22,7 @@ export function startBgmOnFirstGesture(
 	muted: boolean,
 ): { setMuted(muted: boolean): void } {
 	const audio = new Audio();
-	audio.volume = 0.2;
+	audio.volume = 0.1;
 	// `muted`, not `volume`: iOS Safari ignores volume set from script.
 	audio.muted = muted;
 	let current: string | undefined;
