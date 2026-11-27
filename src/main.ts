@@ -1,6 +1,7 @@
 import exclusions from "../data/exclusions.json";
 import names from "../data/names.json";
 import { startBgmOnFirstGesture } from "./audio/bgm";
+import { createVoice } from "./audio/voice";
 import { createGame, TRANSFORMERS } from "./game/game";
 import type { Shape } from "./geometry/types";
 import { createControls } from "./input/controls";
@@ -87,7 +88,9 @@ const updateLabel = () => {
 	if (key === shownPiece) return;
 	shownPiece = key;
 	el("piece-no").textContent = String(game.pieceNumber);
-	el("piece-name").textContent = held.id.replaceAll("-", " ");
+	const name = held.id.replaceAll("-", " ");
+	el("piece-name").textContent = name;
+	voice.say(name);
 };
 const updateHud = () => {
 	updateLabel();
@@ -148,6 +151,7 @@ const frame = (now: number) => {
 requestAnimationFrame(frame);
 let muted = loadMuted();
 const bgm = startBgmOnFirstGesture(Math.random, muted);
+const voice = createVoice(muted);
 const muteButton = el("mute");
 muteButton.setAttribute("aria-pressed", String(muted));
 // A clicked button keeps focus, and Space/Enter on it would then toggle mute instead of rotating/dropping.
@@ -155,6 +159,7 @@ muteButton.addEventListener("pointerdown", (e) => e.preventDefault());
 muteButton.addEventListener("click", () => {
 	muted = !muted;
 	bgm.setMuted(muted);
+	voice.setMuted(muted);
 	muteButton.setAttribute("aria-pressed", String(muted));
 	saveMuted(muted);
 });
