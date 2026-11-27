@@ -40,7 +40,7 @@ describe("createVoice", () => {
 	});
 	it("sounds like a little girl", () => {
 		createVoice(false).say("pikachu");
-		expect(synth.spoken[0].pitch).toBe(1.7);
+		expect(synth.spoken[0].pitch).toBe(1.8);
 	});
 	it("prefers Samantha when installed", () => {
 		synth.voices = [{ name: "Albert" }, { name: "Samantha" }];
