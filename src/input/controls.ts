@@ -13,6 +13,7 @@ export function createControls(
 		onRotate(): void;
 		onDrop(): void;
 		onScroll(dy: number): void;
+		onReplayName(): void;
 	},
 	keyTarget: Pick<Window, "addEventListener"> = window,
 ): void {
@@ -83,6 +84,9 @@ export function createControls(
 				break;
 			case "KeyU":
 				handlers.onScroll(-SCROLL_STEP);
+				break;
+			case "KeyV":
+				if (!e.repeat) handlers.onReplayName();
 				break;
 			default:
 				return;

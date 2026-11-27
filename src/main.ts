@@ -133,6 +133,10 @@ createControls(
 			el("piece-name").textContent = into.replaceAll("-", " ");
 		},
 		onScroll: (dy) => renderer.scroll(dy),
+		onReplayName: () => {
+			const held = game.held;
+			if (held) voice.say(held.id.replaceAll("-", " "));
+		},
 	},
 );
 let last: number | null = null;

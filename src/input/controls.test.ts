@@ -38,6 +38,7 @@ function setup() {
 		onRotate: vi.fn(),
 		onDrop: vi.fn(),
 		onScroll: vi.fn(),
+		onReplayName: vi.fn(),
 	};
 	createControls(
 		canvas as unknown as HTMLCanvasElement,
@@ -175,6 +176,15 @@ describe("controls", () => {
 			win.dispatch("keydown", key(k, { repeat: true }));
 			expect(handlers.onScroll).toHaveBeenCalledTimes(2);
 			expect(Math.sign(handlers.onScroll.mock.calls[0][0])).toBe(sign);
+		});
+
+		it("replays the name once on KeyV", () => {
+			const { win, handlers } = setup();
+			const e = key("KeyV");
+			win.dispatch("keydown", e);
+			win.dispatch("keydown", key("KeyV", { repeat: true }));
+			expect(handlers.onReplayName).toHaveBeenCalledTimes(1);
+			expect(e.preventDefault).toHaveBeenCalled();
 		});
 
 		it("ignores the typed character, so Caps Lock and an IME do not matter", () => {
