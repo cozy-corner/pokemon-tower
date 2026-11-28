@@ -71,6 +71,19 @@ describe("createVoice", () => {
 			["eevee", "Samantha"],
 		]);
 	});
+	it("gives up waiting for the voice list and speaks anyway", () => {
+		vi.useFakeTimers();
+		synth.voices = [];
+		const voice = createVoice(false);
+		voice.say("pikachu");
+		vi.advanceTimersByTime(1000);
+		expect(synth.spoken.map((u) => [u.text, u.voice])).toEqual([
+			["pikachu", null],
+		]);
+		voice.say("eevee");
+		expect(synth.spoken.map((u) => u.text)).toEqual(["pikachu", "eevee"]);
+		vi.useRealTimers();
+	});
 	it("drops a waiting name when muted", () => {
 		synth.voices = [];
 		const voice = createVoice(false);
