@@ -81,6 +81,7 @@ for (const name of TRANSFORMERS) ensureSprite(name);
 const best = loadBest();
 let shown = "";
 let shownPiece = "";
+const displayName = (id: string) => id.replaceAll("-", " ");
 const updateLabel = () => {
 	const held = game.held;
 	if (!held) return;
@@ -88,7 +89,7 @@ const updateLabel = () => {
 	if (key === shownPiece) return;
 	shownPiece = key;
 	el("piece-no").textContent = String(game.pieceNumber);
-	const name = held.id.replaceAll("-", " ");
+	const name = displayName(held.id);
 	el("piece-name").textContent = name;
 	voice.say(name);
 };
@@ -130,12 +131,12 @@ createControls(
 			game.drop();
 			if (!into) return;
 			renderer.transform(into, held.id);
-			el("piece-name").textContent = into.replaceAll("-", " ");
+			el("piece-name").textContent = displayName(into);
 		},
 		onScroll: (dy) => renderer.scroll(dy),
 		onReplayName: () => {
 			const held = game.held;
-			if (held) voice.say(held.id.replaceAll("-", " "));
+			if (held) voice.say(displayName(held.id));
 		},
 		onToggleMute: () => toggleMute(),
 	},
