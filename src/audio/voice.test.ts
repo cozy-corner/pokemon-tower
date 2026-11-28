@@ -11,9 +11,17 @@ class FakeUtterance {
 class FakeSynthesis {
 	spoken: FakeUtterance[] = [];
 	cancels = 0;
-	voices: { name: string }[] = [];
+	voices: { name: string }[] = [{ name: "Albert" }];
+	listeners: (() => void)[] = [];
 	getVoices() {
 		return this.voices;
+	}
+	addEventListener(type: string, fn: () => void) {
+		if (type === "voiceschanged") this.listeners.push(fn);
+	}
+	loadVoices(voices: { name: string }[]) {
+		this.voices = voices;
+		for (const fn of this.listeners) fn();
 	}
 	speak(u: FakeUtterance) {
 		this.spoken.push(u);
@@ -51,6 +59,25 @@ describe("createVoice", () => {
 		synth.voices = [{ name: "Albert" }];
 		createVoice(false).say("pikachu");
 		expect(synth.spoken[0].voice).toBeNull();
+	});
+	it("waits for the voice list before the first name", () => {
+		synth.voices = [];
+		const voice = createVoice(false);
+		voice.say("pikachu");
+		voice.say("eevee");
+		expect(synth.spoken).toEqual([]);
+		synth.loadVoices([{ name: "Samantha" }]);
+		expect(synth.spoken.map((u) => [u.text, u.voice?.name])).toEqual([
+			["eevee", "Samantha"],
+		]);
+	});
+	it("drops a waiting name when muted", () => {
+		synth.voices = [];
+		const voice = createVoice(false);
+		voice.say("pikachu");
+		voice.setMuted(true);
+		synth.loadVoices([{ name: "Samantha" }]);
+		expect(synth.spoken).toEqual([]);
 	});
 	it("cuts off the previous name", () => {
 		const voice = createVoice(false);
