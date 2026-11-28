@@ -23,6 +23,7 @@ export function createVoice(muted: boolean): {
 		utterance.lang = "en-US";
 		// Pushed toward a little girl's voice: the player is five, and no child voice ships with the OS.
 		utterance.pitch = 2;
+		utterance.rate = 0.85;
 		if (preferred) utterance.voice = preferred;
 		synth.speak(utterance);
 	};
