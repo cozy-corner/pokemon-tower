@@ -53,7 +53,7 @@ describe("createVoice", () => {
 	});
 	it("reads a little slowly", () => {
 		createVoice(false).say("pikachu");
-		expect(synth.spoken[0].rate).toBe(0.8);
+		expect(synth.spoken[0].rate).toBe(0.75);
 	});
 	it("prefers Samantha when installed", () => {
 		synth.voices = [{ name: "Albert" }, { name: "Samantha" }];
